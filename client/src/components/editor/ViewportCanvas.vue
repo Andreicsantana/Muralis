@@ -612,7 +612,7 @@ async function exportRectifiedWall(margin = 0.06): Promise<{
   outCtx.putImageData(outImg, 0, 0);
 
   const ratio = (leftH - rightH) / Math.max(leftH, rightH, 1);
-  const yawAngle = Math.max(-0.55, Math.min(0.55, ratio * 0.9));
+  const yawAngle = Math.max(-0.9, Math.min(0.9, -ratio * 1.55));
   const wallInfo = detectWallPlane(currentBase);
 
   return {

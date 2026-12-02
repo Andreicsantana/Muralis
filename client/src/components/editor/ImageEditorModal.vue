@@ -249,6 +249,10 @@ watch(
   }
 );
 
+watch([stageWidth, stageHeight], () => {
+  drawPreview();
+}, { flush: 'post' });
+
 function loadImage(src: string) {
   const img = new Image();
   img.crossOrigin = 'anonymous';
@@ -257,7 +261,7 @@ function loadImage(src: string) {
     nextTick(() => {
       calculateStageSize();
       initCropRect();
-      drawPreview();
+      nextTick(() => drawPreview());
     });
   };
   img.src = src;
